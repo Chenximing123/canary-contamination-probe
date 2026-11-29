@@ -188,7 +188,7 @@ def _text_segment(p, seg: str) -> None:
     for m in FMT_RE.finditer(seg):
         if m.start() > pos:
             _plain_run(p, seg[pos:m.start()])
-        r = p.add_run(m.group(2))
+        r = p.add_run(bd.strip_tex(m.group(2)))
         r.font.name = 'Times New Roman'
         if m.group(1) == 'emph':
             r.italic = True
