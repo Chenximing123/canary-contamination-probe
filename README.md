@@ -97,7 +97,7 @@ epochs and seeds are reported in the paper.
 `experiment/results/` keeps every run, including the runs that failed and the
 superseded suite version. Model identifiers are the ones recorded at run time. The
 four commercial controls are `deepseek-chat`, `qwen-plus`, `gpt-6.1-terra` and
-`gemini-4-hydrogen`; the last two were reached through an OpenAI-compatible gateway,
+`gemini-4-hydrogen`; the last two were queried through an OpenAI-compatible endpoint,
 and the Gemini calls used a 256-token budget because their reasoning consumes the
 output cap. `run_bulk.py` is the parallel runner used for those two runs.
 

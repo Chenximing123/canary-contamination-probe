@@ -77,7 +77,7 @@ python experiment/scripts/local_eval.py --name qwen15b-contam4 --adapter experim
 - The LoRA adapters are not included; see the README for sizes and regeneration.
 - Recorded model identifiers are the ones used at run time: `deepseek-chat`,
   `qwen-plus`, `gpt-6.1-terra` and `gemini-4-hydrogen`. The two newer controls were
-  reached through an OpenAI-compatible gateway; the two Gemini calls needed a
+  queried through an OpenAI-compatible endpoint; the two Gemini calls needed a
   256-token budget because their internal reasoning consumes the output cap.
 - `run_bulk.py` is the parallel, resumable runner used for the two newer controls
   (the sequential runner retries nothing on 4xx); `new_controls.py` prints their
