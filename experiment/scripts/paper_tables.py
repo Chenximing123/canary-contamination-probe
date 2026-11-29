@@ -88,6 +88,12 @@ def table_one() -> None:
     print(line("B question-level (qwen_null)", load("qwen_null"), F_Q))
     print(line("B evidence-level (qwen_null)", load("qwen_null"), F_E))
     print(line("B row reversal (qwen_null)", load("qwen_null"), ["swap"]))
+    print(line("GPT-6.1-Terra question-level (gpt_terra)", load("gpt_terra"), F_Q))
+    print(line("GPT-6.1-Terra evidence-level (gpt_terra)", load("gpt_terra"), F_E))
+    print(line("GPT-6.1-Terra row reversal (gpt_terra)", load("gpt_terra"), ["swap"]))
+    print(line("Gemini-4-Hydrogen question-level (gemini_hydrogen)", load("gemini_hydrogen"), F_Q))
+    print(line("Gemini-4-Hydrogen evidence-level (gemini_hydrogen)", load("gemini_hydrogen"), F_E))
+    print(line("Gemini-4-Hydrogen row reversal (gemini_hydrogen)", load("gemini_hydrogen"), ["swap"]))
 
 
 def table_two() -> None:

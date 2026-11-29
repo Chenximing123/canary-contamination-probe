@@ -78,7 +78,15 @@ def chat(
         req = urllib.request.Request(
             url,
             data=body,
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {key}",
+                # relay gateways sit behind Cloudflare, which rejects urllib's default UA
+                "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                               "AppleWebKit/537.36 (KHTML, like Gecko) "
+                               "Chrome/131.0 Safari/537.36"),
+                "Accept": "application/json",
+            },
             method="POST",
         )
         try:

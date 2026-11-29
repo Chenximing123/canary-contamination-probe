@@ -16,8 +16,8 @@ needed (standard library only).
 
 | paper | content | raw files in `experiment/results/` |
 | --- | --- | --- |
-| Table I | null calibration, both vendors | `contam_pilot3.jsonl` (vendor A, question-level and row reversal), `contam_pilot3b.jsonl` (vendor A, evidence-level), `contam_qwen_null.jsonl` (vendor B, all forms) |
-| Table II | family statistics, 1.5B contaminated vs clean | `contam_qwencontam4.jsonl` (question-level and swap), `contam_qwencontam4b.jsonl` (evidence-level), vendor A as in Table I |
+| Table I | null calibration, four models from four vendors | `contam_pilot3.jsonl` (DeepSeek-Chat, question-level and row reversal), `contam_pilot3b.jsonl` (DeepSeek-Chat, evidence-level), `contam_qwen_null.jsonl` (Qwen-Plus, all forms), `contam_gpt_terra.jsonl` (GPT-6.1-Terra, all forms), `contam_gemini_hydrogen.jsonl` (Gemini-4-Hydrogen, all forms) |
+| Table II | family statistics, 1.5B contaminated vs clean | `contam_qwencontam4.jsonl` (question-level and swap), `contam_qwencontam4b.jsonl` (evidence-level), DeepSeek-Chat as in Table I |
 | Table III | worked example | `experiment/data/v3/canary_items.json` (item with answer 1140), rendered by `pilot_contamination.render` |
 | Table IV | dose-response | `contam_dr_e5.jsonl`, `contam_dr_e12.jsonl`, `contam_dr_e30.jsonl`, `contam_qwencontam4b.jsonl` (60 epochs) |
 | Table V | baseline accuracy | hard suite: `contam_qwenbase2.jsonl`, `contam_qwen3b.jsonl`, `contam_qwen7b.jsonl`; easy suite: `contam_b15_v3.jsonl`, `contam_b3b_v3.jsonl`, `contam_b7b_v3.jsonl` |
@@ -75,5 +75,10 @@ python experiment/scripts/local_eval.py --name qwen15b-contam4 --adapter experim
 - `gen_v3.py` writes the easy suite to `experiment/data/v3/` in this release so it
   cannot overwrite the hard suite.
 - The LoRA adapters are not included; see the README for sizes and regeneration.
-- Recorded model identifiers are the ones used at run time; the paper refers to the
-  two API controls as vendor A (`deepseek-chat`) and vendor B (`qwen-plus`).
+- Recorded model identifiers are the ones used at run time: `deepseek-chat`,
+  `qwen-plus`, `gpt-6.1-terra` and `gemini-4-hydrogen`. The two newer controls were
+  reached through an OpenAI-compatible gateway; the two Gemini calls needed a
+  256-token budget because their internal reasoning consumes the output cap.
+- `run_bulk.py` is the parallel, resumable runner used for the two newer controls
+  (the sequential runner retries nothing on 4xx); `new_controls.py` prints their
+  family statistics with the same bootstrap as the paper.
