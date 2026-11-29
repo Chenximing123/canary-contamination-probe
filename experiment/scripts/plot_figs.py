@@ -54,14 +54,40 @@ for lab, t in runs:
     vals.append(100 * sum(d) / len(d))
     labels.append(lab)
 
-fig, ax = plt.subplots(figsize=(4.2, 2.8))
-colors = ['tab:blue'] * 3 + ['tab:orange'] * 4
-ax.bar(range(len(vals)), vals, color=colors)
+from matplotlib.patches import Patch
+from matplotlib.lines import Line2D
+
+plt.rcParams.update({
+    'font.family': 'serif',
+    'font.serif': ['Times New Roman', 'DejaVu Serif'],
+    'font.size': 8,
+    'axes.linewidth': 0.8,
+    'hatch.linewidth': 0.6,
+    'xtick.major.width': 0.8,
+    'ytick.major.width': 0.8,
+})
+
+fig, ax = plt.subplots(figsize=(3.5, 2.25))
+colors = ['#3b6fb6'] * 3 + ['#e08a2e'] * 4
+hatches = [''] * 3 + ['//'] * 4
+ax.bar(range(len(vals)), vals, color=colors, edgecolor='black', linewidth=0.5,
+       hatch=hatches, width=0.72)
 ax.set_xticks(range(len(vals)))
-ax.set_xticklabels(labels, rotation=45, ha='right', fontsize=7)
-ax.set_ylabel('permutation drop (points)')
-ax.axhline(sum(vals) / len(vals), ls='--', color='gray', lw=1)
-ax.grid(axis='y', alpha=0.3)
+ax.set_xticklabels(labels, rotation=40, ha='right', fontsize=7)
+ax.set_ylabel('permutation drop (points)', fontsize=8)
+ax.set_ylim(0, 60)
+ax.axhline(sum(vals) / len(vals), ls='--', lw=0.8, color='0.35')
+ax.grid(axis='y', alpha=0.25, linewidth=0.5)
+ax.spines['top'].set_visible(False)
+ax.spines['right'].set_visible(False)
+
+handles = [Patch(facecolor='#3b6fb6', edgecolor='black', label='1.5B hard suite'),
+           Patch(facecolor='#e08a2e', edgecolor='black', hatch='//',
+                 label='3B easy suite'),
+           Line2D([0], [0], ls='--', color='0.35', lw=0.8, label='mean')]
+ax.legend(handles=handles, loc='upper center', bbox_to_anchor=(0.5, 1.16),
+          ncol=3, fontsize=6.5, frameon=False, handlelength=1.4,
+          columnspacing=1.0)
 fig.tight_layout()
-fig.savefig('figures/variance.png', dpi=200)
+fig.savefig('figures/variance.png', dpi=400)
 print('figures written')
