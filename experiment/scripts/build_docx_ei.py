@@ -527,7 +527,9 @@ def main() -> None:
     r.font.size = Pt(9)
     for i, ref in enumerate(ref_texts, 1):
         q = doc.add_paragraph(style='references')
-        q.add_run(ref)
+        for seg, ital in bd.ref_runs(ref):
+            r = q.add_run(seg)
+            r.italic = ital
 
     doc.save(str(OUT))
     print('saved ->', OUT)

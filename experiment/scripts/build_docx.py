@@ -56,8 +56,8 @@ TABLES = {
 FIGURES = {
     'Robustness across retrainings':
         ('fig:var', 'figures/variance.png',
-         'Permutation drop across independent trainings (blue: 1.5B hard suite; '
-         'orange: 3B easy suite).'),
+         'Permutation drop across seven independent trainings; the dashed line is '
+         'the mean.'),
 }
 
 # Fallback reference list, used only when build/main.bbl is missing. The normal
@@ -114,9 +114,39 @@ def bibliography():
     for i, (key, body) in enumerate(items, 1):
         numbers[key.strip()] = i
         body = body.replace('\\newblock', ' ')
-        body = re.sub(r'\{\\em\s+([^}]*)\}', r'\1', body)
-        texts.append(' '.join(strip_tex(body).split()))
+        # keep \emph so the builders can italicise journal titles
+        texts.append(' '.join(body.split()))
     return numbers, texts
+
+
+def ref_runs(text):
+    """Split a bibliography entry into [(text, italic), ...], braces removed."""
+    text = re.sub(r'\{\\em\s+([^}]*)\}', r'\\emph{\1}', text)
+    parts, pos = [], 0
+    for m in re.finditer(r'\\emph\{([^{}]*)\}', text):
+        if m.start() > pos:
+            parts.append((strip_tex(text[pos:m.start()]), False))
+        parts.append((strip_tex(m.group(1)), True))
+        pos = m.end()
+    if pos < len(text):
+        parts.append((strip_tex(text[pos:]), False))
+    segs = []
+    for seg, ital in parts:
+        seg = seg.replace('{', '').replace('}', '')
+        seg = re.sub(r'\s+', ' ', seg)
+        if seg:
+            segs.append((seg, ital))
+    fixed = []
+    for seg, ital in segs:
+        need_space = (fixed and not fixed[-1][0].endswith(' ')
+                      and not seg.startswith(' ') and seg[:1].isalnum())
+        if need_space:
+            fixed[-1] = (fixed[-1][0] + ' ', fixed[-1][1])
+        fixed.append((seg, ital))
+    if fixed:
+        fixed[0] = (fixed[0][0].lstrip(), fixed[0][1])
+        fixed[-1] = (fixed[-1][0].rstrip(), fixed[-1][1])
+    return [x for x in fixed if x[0]]
 
 
 def resolve_refs(s, refs, cites):
@@ -395,9 +425,14 @@ def main():
         p.paragraph_format.space_after = Pt(2)
         p.paragraph_format.left_indent = Pt(14)
         p.paragraph_format.first_line_indent = Pt(-14)
-        r = p.add_run(f'[{i}] {ref}')
+        r = p.add_run(f'[{i}] ')
         r.font.name = 'Times New Roman'
         r.font.size = Pt(7.5)
+        for seg, ital in ref_runs(ref):
+            r = p.add_run(seg)
+            r.font.name = 'Times New Roman'
+            r.font.size = Pt(7.5)
+            r.italic = ital
 
     doc.save(OUT)
     print('saved ->', OUT)
