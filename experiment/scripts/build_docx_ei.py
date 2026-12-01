@@ -380,7 +380,7 @@ def main() -> None:
     p.add_run('Ximing Chen')
     for line in ['NUIST Waterford Institute',
                  'Nanjing University of Information Science and Technology',
-                 'Nanjing, China', 'Email: 3562958174@qq.com']:
+                 'Nanjing, China', 'Email: 202583910001@nuist.edu.cn']:
         doc.add_paragraph(line, style='Affiliation')
 
     p = doc.add_paragraph(style='Abstract')

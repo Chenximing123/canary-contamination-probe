@@ -302,7 +302,7 @@ def main():
     add_par(doc, 'Ximing Chen', size=11, align=WD_ALIGN_PARAGRAPH.CENTER)
     for line in ['NUIST Waterford Institute',
                  'Nanjing University of Information Science and Technology',
-                 'Nanjing, China', 'Email: 3562958174@qq.com']:
+                 'Nanjing, China', 'Email: 202583910001@nuist.edu.cn']:
         add_par(doc, line, size=10, align=WD_ALIGN_PARAGRAPH.CENTER)
 
     p = doc.add_paragraph()
